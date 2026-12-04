@@ -6,7 +6,7 @@ const PRIORITIES =["baixa","media","alta"];
 const DEFAULT_PRIORITY = "media";
 
 //Campos que o update pode alterar
-const EDITABLE_FILEDS = ["title","description","dueDate","priority"];
+const EDITABLE_FIELDS = ["title","description","dueDate","priority"];
 
 //Função auxiliar (fica fora da classe, privada do módulo): devolve a prioridade recebida se for valida, senão a padrão.
 function validPriority(priority){
@@ -30,7 +30,7 @@ export default class Todo {
 
         //Changes = objeto só com o que mudou, ex: {title: "Novo", priority: "alta"}
         update(changes){
-            for(const field of EDITABLE_FILEDS){
+            for(const field of EDITABLE_FIELDS){
                 if(changes[field] !== undefined){
                     this[field] = changes[field];
                 }
