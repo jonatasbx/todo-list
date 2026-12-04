@@ -4,27 +4,27 @@
 import Project from "./project.js"
 import Todo from "./todo.js"
 
-const PROJECTS = [new Project({name:"Geral"})];
+const projects = [new Project({name:"Geral"})];
 
-let selectedProjectId = PROJECTS[0].id
+let selectedProjectId = projects[0].id
 
 function getProjects(){
-    return [...PROJECTS]
+    return [...projects]
 };
 
 function createProject(name){
     if(!name || name.trim()==="") return null;
     const project = new Project({name: name.trim()});
-    PROJECTS.push(project)
+    projects.push(project)
     return project
 };
 
 function getProject(id){
-    return PROJECTS.find((project)=>project.id === id)
+    return projects.find((project)=>project.id === id)
 }
 
 function selectProject(id){
-    if(PROJECTS.find((project)=>project.id === id)){
+    if(projects.find((project)=>project.id === id)){
         selectedProjectId = id;
     }
 }
@@ -33,8 +33,17 @@ function getSelectedProject(){
     return getProject(selectedProjectId)
 }
 
+// Recebe dados puros (do formulário), cria a tarefa e entrega ao projeto certo
+function addTodo(idProjeto,todoData){
+    const project = getProject(idProjeto);
+    if(!project) return null;
+    const todo = new Todo(todoData);
+    project.addTodo(todo);
+    return todo;
+}
 
-export {getProjects, createProject, getProject, selectProject, getSelectedProject};
+
+export {getProjects, createProject, getProject, selectProject, getSelectedProject, addTodo};
 
 
 
