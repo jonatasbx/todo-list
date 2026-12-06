@@ -63,4 +63,22 @@ ul {
     padding: 0;
 }
 
+/* ===== Celular: telas com menos de 700px ===== */
+@media (max-width: 699px) {
+    body {
+        grid-template-columns: 1fr;
+        /* uma coluna só, com a largura toda */
+        grid-template-rows: auto auto 1fr;
+        /* header | sidebar | main estica */
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "content";
+    }
 
+    #sidebar,
+    #content {
+        padding: 16px;
+        /* menos espaço nas bordas: a tela é estreita */
+    }
+}
