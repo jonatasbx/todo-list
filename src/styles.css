@@ -1,12 +1,37 @@
-/* RESET do CSS */
+/* Reset: medidas previsíveis em todos os elementos */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* padding e borda ficam DENTRO da largura */
+}
 
-
-/* Paleta de cores da aplicação */
+/* Cores: um lugar só para trocar o tema inteiro */
 :root {
-    --cor-principal: #2D6A4F;
-    --cor-secundaria: #F7F9F8;
-    --cor-complementar: #D8E2DC;
-    --prioridade-baixa: #52B788;
-    --prioridade-media: #E9C46A;
-    --prioridade-alta: #E76F51;
+    --cor-principal: #2d6a4f;
+    /* botões, destaques, header */
+    --cor-fundo: #f7f9f8;
+    /* fundo da página */
+    --cor-superficie: #d8e2dc;
+    /* sidebar e cartões */
+    --cor-texto: #1b2420;
+
+    /* contrato com o todo.js: "baixa" | "media" | "alta" */
+    --prioridade-baixa: #52b788;
+    --prioridade-media: #e9c46a;
+    --prioridade-alta: #e76f51;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+ul {
+    list-style: none;
+    /* sem bolinhas: a lista vai virar cartões */
+    margin: 0;
+    padding: 0;
 }
