@@ -1,0 +1,12 @@
+/* RESET do CSS */
+
+
+/* Paleta de cores da aplicação */
+:root {
+    --cor-principal: #2D6A4F;
+    --cor-secundaria: #F7F9F8;
+    --cor-complementar: #D8E2DC;
+    --prioridade-baixa: #52B788;
+    --prioridade-media: #E9C46A;
+    --prioridade-alta: #E76F51;
+}
