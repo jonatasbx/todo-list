@@ -1,0 +1,84 @@
+/* Reset: medidas previsíveis em todos os elementos */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* padding e borda ficam DENTRO da largura */
+}
+
+/* Cores: um lugar só para trocar o tema inteiro */
+:root {
+    --cor-principal: #2d6a4f;
+    /* botões, destaques, header */
+    --cor-fundo: #f7f9f8;
+    /* fundo da página */
+    --cor-superficie: #d8e2dc;
+    /* sidebar e cartões */
+    --cor-texto: #1b2420;
+
+    /* contrato com o todo.js: "baixa" | "media" | "alta" */
+    --prioridade-baixa: #52b788;
+    --prioridade-media: #e9c46a;
+    --prioridade-alta: #e76f51;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: grid; /* colunas: sidebar com largura fixa | main com todo o resto */
+    grid-template-columns: 240px 1fr; /* linhas: header só com a altura do conteúdo | o meio estica até o fim */
+    grid-template-rows: auto 1fr; /* o "mapa" da página: cada palavra é uma célula */
+    grid-template-areas:
+        "header  header"
+        "sidebar content";
+    min-height: 100vh; /* ocupa a janela toda, mesmo com pouco conteúdo */
+
+}
+
+/* cada elemento diz em qual área do mapa ele mora */
+#header {
+    grid-area: header;
+    background: var(--cor-principal);
+    color: white;
+    padding: 16px 24px;
+}
+
+#sidebar {
+    grid-area: sidebar;
+    background: var(--cor-superficie);
+    padding: 24px 16px;
+}
+
+#content {
+    grid-area: content;
+    padding: 24px;
+}
+
+ul {
+    list-style: none;
+    /* sem bolinhas: a lista vai virar cartões */
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Celular: telas com menos de 700px ===== */
+@media (max-width: 699px) {
+    body {
+        grid-template-columns: 1fr;
+        /* uma coluna só, com a largura toda */
+        grid-template-rows: auto auto 1fr;
+        /* header | sidebar | main estica */
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "content";
+    }
+
+    #sidebar,
+    #content {
+        padding: 16px;
+        /* menos espaço nas bordas: a tela é estreita */
+    }
+}
