@@ -27,6 +27,33 @@ body {
     font-family: system-ui, sans-serif;
     background: var(--cor-fundo);
     color: var(--cor-texto);
+    display: grid; /* colunas: sidebar com largura fixa | main com todo o resto */
+    grid-template-columns: 240px 1fr; /* linhas: header só com a altura do conteúdo | o meio estica até o fim */
+    grid-template-rows: auto 1fr; /* o "mapa" da página: cada palavra é uma célula */
+    grid-template-areas:
+        "header  header"
+        "sidebar content";
+    min-height: 100vh; /* ocupa a janela toda, mesmo com pouco conteúdo */
+
+}
+
+/* cada elemento diz em qual área do mapa ele mora */
+#header {
+    grid-area: header;
+    background: var(--cor-principal);
+    color: white;
+    padding: 16px 24px;
+}
+
+#sidebar {
+    grid-area: sidebar;
+    background: var(--cor-superficie);
+    padding: 24px 16px;
+}
+
+#content {
+    grid-area: content;
+    padding: 24px;
 }
 
 ul {
@@ -35,3 +62,5 @@ ul {
     margin: 0;
     padding: 0;
 }
+
+
