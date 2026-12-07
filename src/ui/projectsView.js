@@ -1,9 +1,10 @@
 // Camada de tela: só LÊ a lógica e DESENHA no DOM. Não muda estado.
-import { getProjects } from "../logic/projectManager.js"; // ../ porque estamos em src/ui/
+import { getProjects, getSelectedProject } from "../logic/projectManager.js"; // ../ porque estamos em src/ui/
 
 function renderProjects() {
   const list = document.querySelector("#project-list");
   list.replaceChildren(); // esvazia a lista antes de desenhar de novo
+  const selectedId = getSelectedProject().id;
 
   getProjects().forEach((project) => {
     const item = document.createElement("li");
@@ -14,6 +15,9 @@ function renderProjects() {
     button.dataset.id = project.id;       // vira data-id="..." no HTML
     button.textContent = project.name;    // textContent: o nome é tratado como texto, nunca como HTML
 
+    if(button.dataset.id === selectedId){
+        button.setAttribute("aria-current","true")
+    }
     item.append(button);
     list.append(item);
   });
