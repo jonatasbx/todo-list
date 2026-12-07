@@ -1,5 +1,5 @@
 // Camada de tela: só LÊ a lógica e DESENHA no DOM. Não muda estado.
-import { getProjects, getSelectedProject } from "../logic/projectManager.js"; // ../ porque estamos em src/ui/
+import { getProjects, getSelectedProject, getProject } from "../logic/projectManager.js"; // ../ porque estamos em src/ui/
 
 function renderProjects() {
   const list = document.querySelector("#project-list");
@@ -23,4 +23,15 @@ function renderProjects() {
   });
 }
 
-export { renderProjects };
+
+function renderProjectTitle(){
+    const title = document.getElementById("project-title");
+
+    const selectedId = getSelectedProject().id;
+    const project = getProject(selectedId);
+
+    title.textContent = project.name
+
+}
+
+export { renderProjects, renderProjectTitle };
