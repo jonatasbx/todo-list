@@ -63,6 +63,38 @@ ul {
     padding: 0;
 }
 
+/* ===== Botões de projeto (barra lateral) ===== */
+.project-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    /* tira o cinza padrão do navegador */
+    color: inherit;
+    font: inherit;
+    /* usa a fonte do body */
+    text-align: left;
+    cursor: pointer;
+}
+
+.project-btn:hover {
+    background: rgb(0 0 0 / 0.06);
+    /* escurece levemente */
+}
+
+.project-btn:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    /* contorno só na navegação por teclado */
+    outline-offset: 2px;
+}
+
+.project-btn[aria-current="true"] {
+    background: var(--cor-principal);
+    color: white;
+    font-weight: 600;
+}
+
 /* ===== Celular: telas com menos de 700px ===== */
 @media (max-width: 699px) {
     body {
@@ -82,3 +114,4 @@ ul {
         /* menos espaço nas bordas: a tela é estreita */
     }
 }
+
