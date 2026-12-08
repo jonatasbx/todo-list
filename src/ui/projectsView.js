@@ -34,4 +34,13 @@ function renderProjectTitle(){
 
 }
 
+function createProject(){
+  const btnCreateProject = document.getElementById("new-projetc-btn");
+  btnCreateProject.addEventListener("click", (event)=>{
+    const formCreateProject = document.createElement("form");
+    formCreateProject.add.className("form-create-project");
+    formCreateProject.setAttribute("type", "form")
+  })
+}
+
 export { renderProjects, renderProjectTitle };

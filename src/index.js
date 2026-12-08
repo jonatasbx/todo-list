@@ -1,9 +1,14 @@
 import "./styles.css";
-import { renderProjects } from "./ui/projectsView.js";
-import { createProject, selectProject } from "./logic/projectManager.js"; // TESTE: só para ver vários projetos
+import { renderProjects, renderProjectTitle } from "./ui/projectsView.js";
+import { createProject, selectProject, getSelectedProject } from "./logic/projectManager.js"; // TESTE: só para ver vários projetos
 
-console.log("funcionou de novo!");
+createProject("Estudos");
+createProject("Casa");
+
+getSelectedProject();
 renderProjects();
+renderProjectTitle()
+
 
 const list = document.getElementById("project-list");
 
@@ -13,5 +18,6 @@ list.addEventListener("click", (event)=>{
 
     const id = button.dataset.id;
     selectProject(id);
-    renderProjects()
+    renderProjects();
+    renderProjectTitle()
 })
