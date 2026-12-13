@@ -13,6 +13,13 @@
       <h2>Projetos</h2>
       <ul id="project-list"></ul>
       <button id="new-projetc-btn">Novo projeto</button>
+      <form id="new-project-form" hidden>
+        <label for="new-project-name"></label>
+        <input type="text" id="new-project-name" maxlength="30" required>
+        <button type="submit">Criar</button>
+        <button type="button" id="cancel-project-btn">Cancelar</button>
+        <p id="project-error"></p>
+      </form>
     </aside>
     <main id="content">
       <h2 id="project-title"></h2>
