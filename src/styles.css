@@ -20,6 +20,7 @@
     --prioridade-baixa: #52b788;
     --prioridade-media: #e9c46a;
     --prioridade-alta: #e76f51;
+    --cor-erro: #c0392b;
 }
 
 body {
@@ -93,6 +94,68 @@ ul {
     background: var(--cor-principal);
     color: white;
     font-weight: 600;
+}
+
+/* ===== Formulário de novo projeto ===== */
+#new-project-form {
+    display: flex;
+    flex-direction: column;
+    /* um embaixo do outro: rótulo, campo, botões, erro */
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* sem isto, o display: flex acima venceria o hidden e o formulário nunca sumiria */
+#new-project-form[hidden] {
+    display: none;
+}
+
+#new-project-form label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#new-project-name {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid rgb(0 0 0 / 0.25);
+    border-radius: 6px;
+    background: white;
+}
+
+#new-project-name:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 1px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.form-actions button {
+    font: inherit;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.form-actions button[type="submit"] {
+    background: var(--cor-principal);
+    color: white;
+    border: none;
+}
+
+#cancel-project-btn {
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgb(0 0 0 / 0.25);
+}
+
+#project-error {
+    margin: 0;
+    color: var(--cor-erro);
+    font-size: 0.9rem;
 }
 
 /* ===== Celular: telas com menos de 700px ===== */

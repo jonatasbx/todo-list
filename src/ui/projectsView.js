@@ -34,6 +34,12 @@ function renderProjectTitle(){
 
 }
 
+//Um unico ponto para redesenhar a tela
+function renderAll(){
+  renderProjects()
+  renderProjectTitle();
+}
+
 function createProject(){
   const btnCreateProject = document.getElementById("new-projetc-btn");
   btnCreateProject.addEventListener("click", (event)=>{
@@ -43,4 +49,4 @@ function createProject(){
   })
 }
 
-export { renderProjects, renderProjectTitle };
+export { renderProjects, renderProjectTitle, renderAll };
