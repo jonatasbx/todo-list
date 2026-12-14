@@ -158,6 +158,55 @@ ul {
     font-size: 0.9rem;
 }
 
+/* ===== Lista de tarefas ===== */
+#todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* espaço entre os cartões */
+    margin-top: 16px;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    /* título à esquerda, data à direita */
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 8px;
+    border-left: 6px solid transparent;
+    /* a cor vem das regras de prioridade */
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+/* O contrato: "baixa" | "media" | "alta" → variáveis da H5 */
+.todo-item[data-priority="baixa"] {
+    border-left-color: var(--prioridade-baixa);
+}
+
+.todo-item[data-priority="media"] {
+    border-left-color: var(--prioridade-media);
+}
+
+.todo-item[data-priority="alta"] {
+    border-left-color: var(--prioridade-alta);
+}
+
+.todo-date {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    white-space: nowrap;
+    /* a data nunca quebra em duas linhas */
+}
+
+.empty-message {
+    padding: 24px;
+    text-align: center;
+    opacity: 0.6;
+}
+
 /* ===== Celular: telas com menos de 700px ===== */
 @media (max-width: 699px) {
     body {

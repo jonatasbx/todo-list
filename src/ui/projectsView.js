@@ -1,5 +1,6 @@
 // Camada de tela: só LÊ a lógica e DESENHA no DOM. Não muda estado.
 import { getProjects, getSelectedProject, getProject } from "../logic/projectManager.js"; // ../ porque estamos em src/ui/
+import { renderTodos } from "./todosView.js";
 
 function renderProjects() {
   const list = document.querySelector("#project-list");
@@ -24,29 +25,16 @@ function renderProjects() {
 }
 
 
-function renderProjectTitle(){
-    const title = document.getElementById("project-title");
-
-    const selectedId = getSelectedProject().id;
-    const project = getProject(selectedId);
-
-    title.textContent = project.name
-
+function renderProjectTitle() {
+  const title = document.getElementById("project-title");
+  title.textContent = getSelectedProject().name; // sem a volta pelo getProject
 }
 
 //Um unico ponto para redesenhar a tela
 function renderAll(){
   renderProjects()
   renderProjectTitle();
-}
-
-function createProject(){
-  const btnCreateProject = document.getElementById("new-projetc-btn");
-  btnCreateProject.addEventListener("click", (event)=>{
-    const formCreateProject = document.createElement("form");
-    formCreateProject.add.className("form-create-project");
-    formCreateProject.setAttribute("type", "form")
-  })
+  renderTodos();
 }
 
 export { renderProjects, renderProjectTitle, renderAll };
