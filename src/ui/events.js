@@ -1,6 +1,6 @@
 // Camada de eventos: OUVE o usuário, chama a lógica e pede redesenho.
 import { renderAll } from "./projectsView.js";
-import { selectProject, createProject } from "../logic/projectManager.js";
+import { selectProject, createProject, addTodo, getSelectedProject } from "../logic/projectManager.js";
 
 // Ferramenta: esconde e limpa o formulário
 function closeProjectForm() {
@@ -8,6 +8,14 @@ function closeProjectForm() {
   form.hidden = true;
   form.reset();
   document.getElementById("project-error").textContent = "";
+}
+
+function closeTodoDialog(){
+  const todoForm = document.getElementById("todo-form");
+  const todoDialog = document.getElementById("todo-dialog")
+  todoForm.reset();
+  document.getElementById("todo-error").textContent = "";
+  todoDialog.close();
 }
 
 // Trabalho do submit: cria, trata erro, seleciona, fecha e redesenha. SEM addEventListener aqui.
@@ -27,6 +35,19 @@ function handleNewProject(event) {
   renderAll();
 }
 
+function handleNewTodo(event){
+  event.preventDefault();
+
+  const project = getSelectedProject()
+  addTodo(project, event)
+  if (!todo) { // a lógica respondeu "não criei" → a tela fala com o usuário
+    document.getElementById("todo-error").textContent = "Dê um nome à tarefa";
+    return;
+  }
+  closeTodoDialog();
+  renderAll();
+}
+
 function initEvents() {
   // H6: trocar o projeto selecionado
   const projectList = document.getElementById("project-list");
@@ -40,16 +61,33 @@ function initEvents() {
 
   // H7: abrir, cancelar e enviar o formulário
   const newProjectBtn = document.getElementById("new-project-btn");
-  const form = document.getElementById("new-project-form");
-  const cancelBtn = document.getElementById("cancel-project-btn");
+  const projectForm = document.getElementById("new-project-form");
+  const projectCancelBtn = document.getElementById("cancel-project-btn");
 
   newProjectBtn.addEventListener("click", () => {
     form.hidden = false;
     document.getElementById("new-project-name").focus();
   });
 
-  cancelBtn.addEventListener("click", closeProjectForm);
-  form.addEventListener("submit", handleNewProject); // um sensor só, instalado uma vez
+  projectCancelBtn.addEventListener("click", closeProjectForm);
+  projectForm.addEventListener("submit", handleNewProject); // um sensor só, instalado uma vez
+
+
+  //H9: Todos
+  const newTodoBtn = document.getElementById("new-todo-btn");
+  const todoForm= document.getElementById("todo-form");
+  const todoDialog= document.getElementById("todo-dialog");
+  const todoCancelBtn = document.getElementById("cancel-todo-btn");
+
+  newTodoBtn.addEventListener("click", () => {
+    todoDialog.showModal();
+    document.getElementById("todo-title").focus();
+  });
+
+  todoCancelBtn.addEventListener("click", closeTodoDialog);
+  todoForm.addEventListener("submit", handleNewTodo);
 }
+
+
 
 export { initEvents };
