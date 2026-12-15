@@ -17,7 +17,7 @@ export default class Todo {
     //Recebe um objeto e ja desmonta em variaveis
         constructor({title,description = "", dueDate = "", priority = DEFAULT_PRIORITY}){
             this.id = crypto.randomUUID();
-            this.title = title;
+            this.title = title.trim();
             this.description = description;
             this.dueDate = dueDate;
             this.priority = validPriority(priority);
@@ -35,6 +35,7 @@ export default class Todo {
                     this[field] = changes[field];
                 }
             }
-            this.priority = validPriority(this.priority)
+            this.title = this.title.trim();
+            this.priority = validPriority(this.priority);
         }
 }

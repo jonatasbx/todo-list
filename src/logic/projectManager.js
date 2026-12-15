@@ -37,6 +37,10 @@ function getSelectedProject(){
 function addTodo(idProjeto,todoData){
     const project = getProject(idProjeto);
     if(!project) return null;
+
+    const title = todoData.title;
+    if(!title || title.trim() === "") return null;
+    
     const todo = new Todo(todoData);
     project.addTodo(todo);
     return todo;
