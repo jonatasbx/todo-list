@@ -6,25 +6,75 @@
     <title>Todo List</title>
   </head>
   <body>
+    <!-- Topo fixo -->
     <header id="header">
       <h1>Todo List</h1>
     </header>
+
+    <!-- Barra lateral: projetos -->
     <aside id="sidebar">
       <h2>Projetos</h2>
-      <ul id="project-list"></ul>
-      <button id="new-project-btn">Novo projeto</button>
+
+      <!-- nav: a lista de projetos é navegação; o JS enche o <ul> (H6) -->
+      <nav aria-label="Projetos">
+        <ul id="project-list"></ul>
+      </nav>
+
+      <button type="button" id="new-project-btn">+ Novo projeto</button>
+
+      <!-- Formulário de novo projeto (H7): começa escondido -->
       <form id="new-project-form" hidden>
-        <label for="new-project-name"></label>
-        <input type="text" id="new-project-name" maxlength="30" required>
-        <button type="submit" id="create-project-btn">Criar</button>
-        <button type="button" id="cancel-project-btn">Cancelar</button>
+        <label for="new-project-name">Nome do projeto</label>
+        <input type="text" id="new-project-name" maxlength="30" required />
+        <div class="form-actions">
+          <button type="submit">Criar</button>
+          <button type="button" id="cancel-project-btn">Cancelar</button>
+        </div>
         <p id="project-error"></p>
       </form>
     </aside>
+
+    <!-- Área principal: tarefas do projeto selecionado -->
     <main id="content">
       <h2 id="project-title"></h2>
-      <button id="new-todo-btn">Nova tarefa</button>
+      <button type="button" id="new-todo-btn">+ Nova tarefa</button>
+      <!-- o JS enche o <ul> (H8) -->
       <ul id="todo-list"></ul>
     </main>
+
+    <!-- Janela de nova tarefa (H9): abre com showModal() -->
+    <dialog id="todo-dialog">
+      <form id="todo-form">
+        <h2>Nova tarefa</h2>
+
+        <label for="todo-title">Título</label>
+        <input type="text" id="todo-title" required maxlength="60" />
+
+        <label for="todo-description">Descrição</label>
+        <textarea id="todo-description" rows="3"></textarea>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="todo-due-date">Data</label>
+            <input type="date" id="todo-due-date" />
+          </div>
+          <div class="field">
+            <label for="todo-priority">Prioridade</label>
+            <select id="todo-priority">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="todo-error"></p>
+
+        <div class="form-actions">
+          <button type="button" id="cancel-todo-btn">Cancelar</button>
+          <button type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
