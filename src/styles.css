@@ -1,44 +1,37 @@
-/* Reset: medidas previsíveis em todos os elementos */
+/* ===== Reset ===== */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
-    /* padding e borda ficam DENTRO da largura */
 }
 
-/* Cores: um lugar só para trocar o tema inteiro */
+/* ===== Variáveis ===== */
 :root {
     --cor-principal: #2d6a4f;
-    /* botões, destaques, header */
     --cor-fundo: #f7f9f8;
-    /* fundo da página */
     --cor-superficie: #d8e2dc;
-    /* sidebar e cartões */
     --cor-texto: #1b2420;
-
-    /* contrato com o todo.js: "baixa" | "media" | "alta" */
     --prioridade-baixa: #52b788;
     --prioridade-media: #e9c46a;
     --prioridade-alta: #e76f51;
     --cor-erro: #c0392b;
 }
 
+/* ===== Layout (Grid) ===== */
 body {
     margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "header header"
+        "sidebar content";
     font-family: system-ui, sans-serif;
     background: var(--cor-fundo);
     color: var(--cor-texto);
-    display: grid; /* colunas: sidebar com largura fixa | main com todo o resto */
-    grid-template-columns: 240px 1fr; /* linhas: header só com a altura do conteúdo | o meio estica até o fim */
-    grid-template-rows: auto 1fr; /* o "mapa" da página: cada palavra é uma célula */
-    grid-template-areas:
-        "header  header"
-        "sidebar content";
-    min-height: 100vh; /* ocupa a janela toda, mesmo com pouco conteúdo */
-
 }
 
-/* cada elemento diz em qual área do mapa ele mora */
 #header {
     grid-area: header;
     background: var(--cor-principal);
@@ -46,10 +39,14 @@ body {
     padding: 16px 24px;
 }
 
+#header h1 {
+    margin: 0;
+}
+
 #sidebar {
     grid-area: sidebar;
     background: var(--cor-superficie);
-    padding: 24px 16px;
+    padding: 16px;
 }
 
 #content {
@@ -59,73 +56,54 @@ body {
 
 ul {
     list-style: none;
-    /* sem bolinhas: a lista vai virar cartões */
     margin: 0;
     padding: 0;
 }
 
-/* ===== Botões de projeto (barra lateral) ===== */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* ===== Lista de projetos (H6) ===== */
 .project-btn {
     width: 100%;
-    padding: 10px 12px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    /* tira o cinza padrão do navegador */
-    color: inherit;
-    font: inherit;
-    /* usa a fonte do body */
     text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
     cursor: pointer;
+    color: inherit;
 }
 
 .project-btn:hover {
-    background: rgb(0 0 0 / 0.06);
-    /* escurece levemente */
+    background: rgba(0, 0, 0, 0.06);
 }
 
 .project-btn:focus-visible {
     outline: 2px solid var(--cor-principal);
-    /* contorno só na navegação por teclado */
     outline-offset: 2px;
 }
 
 .project-btn[aria-current="true"] {
     background: var(--cor-principal);
     color: white;
-    font-weight: 600;
+    font-weight: bold;
 }
 
-/* ===== Formulário de novo projeto ===== */
+/* ===== Formulário de projeto (H7) ===== */
 #new-project-form {
     display: flex;
     flex-direction: column;
-    /* um embaixo do outro: rótulo, campo, botões, erro */
     gap: 8px;
     margin-top: 12px;
 }
 
-/* sem isto, o display: flex acima venceria o hidden e o formulário nunca sumiria */
 #new-project-form[hidden] {
     display: none;
-}
-
-#new-project-form label {
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-#new-project-name {
-    font: inherit;
-    padding: 8px 10px;
-    border: 1px solid rgb(0 0 0 / 0.25);
-    border-radius: 6px;
-    background: white;
-}
-
-#new-project-name:focus-visible {
-    outline: 2px solid var(--cor-principal);
-    outline-offset: 1px;
 }
 
 .form-actions {
@@ -133,55 +111,31 @@ ul {
     gap: 8px;
 }
 
-.form-actions button {
-    font: inherit;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.form-actions button[type="submit"] {
-    background: var(--cor-principal);
-    color: white;
-    border: none;
-}
-
-#cancel-project-btn {
-    background: transparent;
-    color: inherit;
-    border: 1px solid rgb(0 0 0 / 0.25);
-}
-
-#project-error {
-    margin: 0;
+#project-error,
+#todo-error {
     color: var(--cor-erro);
-    font-size: 0.9rem;
+    margin: 0;
 }
 
-/* ===== Lista de tarefas ===== */
+/* ===== Lista de tarefas (H8) ===== */
 #todo-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    /* espaço entre os cartões */
     margin-top: 16px;
 }
 
 .todo-item {
     display: flex;
     justify-content: space-between;
-    /* título à esquerda, data à direita */
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
     background: white;
     border-radius: 8px;
+    padding: 12px 16px;
     border-left: 6px solid transparent;
-    /* a cor vem das regras de prioridade */
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
-/* O contrato: "baixa" | "media" | "alta" → variáveis da H5 */
 .todo-item[data-priority="baixa"] {
     border-left-color: var(--prioridade-baixa);
 }
@@ -194,132 +148,175 @@ ul {
     border-left-color: var(--prioridade-alta);
 }
 
+/* H10: título é um botão, mas com cara de texto */
+.todo-title {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.todo-title:hover {
+    text-decoration: underline;
+}
+
+.todo-title:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 2px;
+}
+
 .todo-date {
-    font-size: 0.85rem;
+    font-size: 0.9em;
     opacity: 0.7;
-    white-space: nowrap;
-    /* a data nunca quebra em duas linhas */
 }
 
 .empty-message {
-    padding: 24px;
-    text-align: center;
-    opacity: 0.6;
+    opacity: 0.7;
+    font-style: italic;
 }
 
-/* ===== Janela de nova tarefa (dialog) ===== */
+/* ===== Janela de tarefa (H9) ===== */
 #todo-dialog {
     width: min(480px, 90vw);
-    /* 480px, mas nunca mais que 90% da tela (celular) */
-    padding: 24px;
     border: none;
     border-radius: 12px;
-    color: inherit;
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+    padding: 24px;
 }
 
-/* o fundo escurecido atrás da janela */
 #todo-dialog::backdrop {
-    background: rgb(0 0 0 / 0.45);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#todo-dialog h2 {
+    margin-top: 0;
 }
 
 #todo-form {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-}
-
-#todo-form h2 {
-    margin: 0 0 8px;
+    gap: 12px;
 }
 
 #todo-form label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-top: 6px;
+    display: block;
+    margin-bottom: 4px;
 }
 
-/* campos: mesma aparência do campo de projeto (H7) */
 #todo-form input,
 #todo-form textarea,
 #todo-form select {
     width: 100%;
-    font: inherit;
-    padding: 8px 10px;
-    border: 1px solid rgb(0 0 0 / 0.25);
-    border-radius: 6px;
-    background: white;
+    padding: 8px;
 }
 
-#todo-form textarea {
-    resize: vertical;
-    /* só estica para baixo, nunca para os lados */
-}
-
-#todo-form input:focus-visible,
-#todo-form textarea:focus-visible,
-#todo-form select:focus-visible {
-    outline: 2px solid var(--cor-principal);
-    outline-offset: 1px;
-}
-
-/* data e prioridade lado a lado */
 .form-row {
     display: flex;
     gap: 12px;
 }
 
-.form-row .field {
+.field {
     flex: 1;
-    /* cada um ocupa metade */
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
 }
 
 #todo-error {
-    margin: 0;
-    min-height: 1.2em;
-    /* reserva a linha: a janela não "pula" quando o erro aparece */
-    color: var(--cor-erro);
-    font-size: 0.9rem;
+    min-height: 1.5em;
 }
 
-/* botões à direita, como em toda janela de sistema */
 #todo-form .form-actions {
     justify-content: flex-end;
-    margin-top: 8px;
 }
 
-#cancel-todo-btn {
+/* H10: título da tarefa é um botão, mas com cara de texto */
+.todo-title {
     background: transparent;
+    border: none;
+    padding: 0;
+    font: inherit;
     color: inherit;
-    border: 1px solid rgb(0 0 0 / 0.25);
+    text-align: left;
+    cursor: pointer;
 }
 
-/* ===== Celular: telas com menos de 700px ===== */
+.todo-title:hover {
+    text-decoration: underline;
+}
+
+.todo-title:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 2px;
+}
+
+/* ===== Botões de ação ===== */
+/* Principal: a ação mais importante de cada lugar */
+#new-project-btn,
+#new-todo-btn,
+#new-project-form button[type="submit"],
+#todo-form button[type="submit"] {
+    font: inherit;
+    font-weight: 600;
+    background: var(--cor-principal);
+    color: white;
+    border: 2px solid var(--cor-principal);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+/* Secundário: desistir fica discreto */
+#cancel-project-btn,
+#cancel-todo-btn {
+    font: inherit;
+    background: transparent;
+    color: var(--cor-principal);
+    border: 2px solid var(--cor-principal);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+/* Interação: escurece no hover e mostra o foco do teclado */
+#new-project-btn:hover,
+#new-todo-btn:hover,
+#new-project-form button[type="submit"]:hover,
+#todo-form button[type="submit"]:hover {
+    filter: brightness(0.9);
+}
+
+#cancel-project-btn:hover,
+#cancel-todo-btn:hover {
+    background: var(--cor-superficie);
+}
+
+#new-project-btn:focus-visible,
+#new-todo-btn:focus-visible,
+#cancel-project-btn:focus-visible,
+#cancel-todo-btn:focus-visible,
+#new-project-form button[type="submit"]:focus-visible,
+#todo-form button[type="submit"]:focus-visible {
+    outline: 3px solid var(--cor-principal);
+    outline-offset: 2px;
+}
+
+/* "+ Novo projeto" ocupa a largura da barra lateral */
+#new-project-btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* ===== Telas pequenas ===== */
 @media (max-width: 699px) {
     body {
         grid-template-columns: 1fr;
-        /* uma coluna só, com a largura toda */
-        grid-template-rows: auto auto 1fr;
-        /* header | sidebar | main estica */
         grid-template-areas:
             "header"
             "sidebar"
             "content";
     }
 
-    #sidebar,
-    #content {
-        padding: 16px;
-        /* menos espaço nas bordas: a tela é estreita */
-    }
-
     .form-row {
         flex-direction: column;
-        /* tela estreita: data embaixo da prioridade */
-        gap: 6px;
     }
 }
-
