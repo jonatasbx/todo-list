@@ -1,38 +1,39 @@
-// Camada de tela: desenha as tarefas do projeto selecionado. Só LÊ a lógica.
+// Tela das tarefas: só DESENHA o que o gerenciador tem. Não muda dados, não ouve cliques.
 import { getSelectedProject } from "../logic/projectManager.js";
 
 function renderTodos() {
-  const list = document.querySelector("#todo-list");
-  list.replaceChildren();
+  const list = document.getElementById("todo-list");
+  list.replaceChildren(); // limpa e redesenha do zero
 
-  const todos = getSelectedProject().getTodos(); // projeto aberto → suas tarefas
+  const todos = getSelectedProject().getTodos();
 
-  // Etapa 2: estado vazio
   if (todos.length === 0) {
     const empty = document.createElement("li");
     empty.className = "empty-message";
     empty.textContent = "Nenhuma tarefa ainda";
-    list.append(empty);
-    return; // tratou o caso especial, sai
+    list.appendChild(empty);
+    return;
   }
 
-  todos.forEach((todo) => {
+  for (const todo of todos) {
     const item = document.createElement("li");
     item.className = "todo-item";
-    item.dataset.id = todo.id;             // as H10 a H12 vão usar
-    item.dataset.priority = todo.priority; // Etapa 3: o CSS escolhe a cor
+    item.dataset.id = todo.id;
+    item.dataset.priority = todo.priority;
 
-    const title = document.createElement("span");
+    // H10: o título é um BOTÃO (teclado + alvo próprio para abrir a tarefa)
+    const title = document.createElement("button");
+    title.type = "button";
     title.className = "todo-title";
     title.textContent = todo.title;
 
     const date = document.createElement("span");
     date.className = "todo-date";
-    date.textContent = todo.dueDate || "Sem data"; // formato brasileiro: H13
+    date.textContent = todo.dueDate || "Sem data";
 
-    item.append(title, date); // append aceita vários elementos de uma vez
-    list.append(item);
-  });
+    item.append(title, date);
+    list.appendChild(item);
+  }
 }
 
 export { renderTodos };
