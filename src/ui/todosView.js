@@ -1,5 +1,14 @@
 // Tela das tarefas: só DESENHA o que o gerenciador tem. Não muda dados, não ouve cliques.
+import { format, parseISO } from "date-fns"; // sem "./": vem do node_modules
 import { getSelectedProject } from "../logic/projectManager.js";
+
+// H13: o dado fica "2026-12-20"; só a TELA mostra "20/12/2026"
+function formatDueDate(dueDate) {
+  if (!dueDate) return "Sem data";
+
+  // parseISO lê no fuso do usuário (new Date() leria em UTC e mostraria um dia a menos)
+  return format(parseISO(dueDate), "dd/MM/yyyy"); // MM = mês, mm = minuto!
+}
 
 function renderTodos() {
   const list = document.getElementById("todo-list");
@@ -38,7 +47,7 @@ function renderTodos() {
 
     const date = document.createElement("span");
     date.className = "todo-date";
-    date.textContent = todo.dueDate || "Sem data";
+    date.textContent = formatDueDate(todo.dueDate); // H13
 
     // H12: botão de excluir, com nome para leitores de tela
     const deleteBtn = document.createElement("button");
