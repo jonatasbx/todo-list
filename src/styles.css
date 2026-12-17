@@ -248,6 +248,35 @@ select {
     outline-offset: 2px;
 }
 
+/* ===== H11: concluir tarefa ===== */
+/* o título ocupa o meio e empurra a data para a direita */
+.todo-title {
+    flex: 1;
+}
+
+.todo-check {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--cor-principal);
+    cursor: pointer;
+}
+
+.todo-check:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 2px;
+}
+
+/* tarefa feita: esmaecida e com o título riscado */
+.todo-item.completed {
+    opacity: 0.6;
+}
+
+.todo-item.completed .todo-title {
+    text-decoration: line-through;
+}
+
 /* ===== Botões de ação ===== */
 /* Principal: a ação mais importante de cada lugar */
 #new-project-btn,
