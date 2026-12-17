@@ -5,8 +5,9 @@ import {
   createProject,
   addTodo,
   updateTodo,
-  getSelectedProject,
   toggleTodo,
+  deleteTodo,
+  getSelectedProject,
 } from "../logic/projectManager.js";
 
 // ===== Estado da janela =====
@@ -19,6 +20,11 @@ function closeProjectForm() {
   form.hidden = true;
   form.reset();
   document.getElementById("project-error").textContent = "";
+}
+
+// H12: id da tarefa a partir de qualquer elemento de dentro do card (DRY)
+function getTodoId(element) {
+  return element.closest(".todo-item").dataset.id;
 }
 
 // Uma porta só para abrir a janela: sem tarefa = criar, com tarefa = editar.
@@ -64,15 +70,30 @@ function handleNewProject(event) {
   renderAll();
 }
 
+// Distribuidor: UM sensor de clique na lista, cada alvo com sua ação.
 function handleTodoClick(event) {
+  // H12: excluir
+  const deleteBtn = event.target.closest(".todo-delete");
+  if (deleteBtn) {
+    deleteTodo(getSelectedProject().id, getTodoId(deleteBtn));
+    renderAll(); // a tarefa não existe mais, então não é desenhada
+    return;
+  }
+
+  // H10: abrir a janela de edição
   const titleButton = event.target.closest(".todo-title");
-  if (!titleButton) return; // clicou fora do título: ignora
+  if (titleButton) {
+    const todo = getSelectedProject().getTodo(getTodoId(titleButton));
+    if (todo) openTodoDialog(todo);
+  }
+}
 
-  const id = titleButton.closest(".todo-item").dataset.id;
-  const todo = getSelectedProject().getTodo(id);
-  if (!todo) return;
+// H11: a caixinha só AVISA; quem muda o dado é a lógica
+function handleTodoCheck(event) {
+  if (!event.target.matches(".todo-check")) return; // não foi na caixinha: ignora
 
-  openTodoDialog(todo);
+  toggleTodo(getSelectedProject().id, getTodoId(event.target));
+  renderAll(); // redesenha: caixinha e riscado copiam o dado novo
 }
 
 // Antigo handleNewTodo: agora serve para os dois modos.
@@ -98,15 +119,6 @@ function handleTodoSubmit(event) {
 
   closeTodoDialog();
   renderAll();
-}
-
-// H11: a caixinha só AVISA; quem muda o dado é a lógica
-function handleTodoCheck(event) {
-  if (!event.target.matches(".todo-check")) return; // não foi na caixinha: ignora
-
-  const id = event.target.closest(".todo-item").dataset.id;
-  toggleTodo(getSelectedProject().id, id);
-  renderAll(); // redesenha: caixinha e riscado copiam o dado novo
 }
 
 // ===== Instalação dos sensores (uma vez, chamada pelo index.js) =====
@@ -135,8 +147,8 @@ function initEvents() {
   document.getElementById("new-todo-btn").addEventListener("click", () => openTodoDialog());
   document.getElementById("cancel-todo-btn").addEventListener("click", closeTodoDialog);
   document.getElementById("todo-form").addEventListener("submit", handleTodoSubmit);
-  document.getElementById("todo-list").addEventListener("click", handleTodoClick);
-  document.getElementById("todo-list").addEventListener("change", handleTodoCheck);
+  document.getElementById("todo-list").addEventListener("click", handleTodoClick); // título e ✕
+  document.getElementById("todo-list").addEventListener("change", handleTodoCheck); // caixinha
 }
 
 export { initEvents };

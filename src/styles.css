@@ -277,6 +277,32 @@ select {
     text-decoration: line-through;
 }
 
+
+/* ===== H12: botão de excluir ===== */
+/* discreto até o mouse chegar: excluir não deve chamar mais atenção que a tarefa */
+.todo-delete {
+    font: inherit;
+    background: transparent;
+    border: none;
+    color: inherit;
+    opacity: 0.6;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo-delete:hover {
+    opacity: 1;
+    color: var(--cor-erro);
+    background: rgba(192, 57, 43, 0.1);
+}
+
+.todo-delete:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--cor-erro);
+    outline-offset: 2px;
+}
 /* ===== Botões de ação ===== */
 /* Principal: a ação mais importante de cada lugar */
 #new-project-btn,

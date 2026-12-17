@@ -62,7 +62,7 @@ function updateTodo(projectId, todoId, changes) {
   return todo;
 }
 
-// H11: marca e desmarca o todo completo
+// H11: inverter concluída / não concluída
 function toggleTodo(projectId, todoId) {
   const project = getProject(projectId);
   if (!project) return null;
@@ -70,8 +70,19 @@ function toggleTodo(projectId, todoId) {
   const todo = project.getTodo(todoId);
   if (!todo) return null;
 
-  todo.toggleComplete();
+  todo.toggleComplete(); // existe desde a H2
+  return todo;
+}
 
+// H12: excluir. Acha ANTES de remover, para ter o que devolver.
+function deleteTodo(projectId, todoId) {
+  const project = getProject(projectId);
+  if (!project) return null;
+
+  const todo = project.getTodo(todoId);
+  if (!todo) return null;
+
+  project.removeTodo(todoId); // existe desde a H3
   return todo;
 }
 
@@ -84,4 +95,5 @@ export {
   addTodo,
   updateTodo,
   toggleTodo,
+  deleteTodo,
 };

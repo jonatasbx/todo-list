@@ -15,7 +15,7 @@ function renderTodos() {
     return;
   }
 
-    for (const todo of todos) {
+  for (const todo of todos) {
     const item = document.createElement("li");
     item.className = "todo-item";
     item.dataset.id = todo.id;
@@ -40,7 +40,14 @@ function renderTodos() {
     date.className = "todo-date";
     date.textContent = todo.dueDate || "Sem data";
 
-    item.append(todoComplete, title, date);
+    // H12: botão de excluir, com nome para leitores de tela
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "todo-delete";
+    deleteBtn.textContent = "✕";
+    deleteBtn.setAttribute("aria-label", `Excluir: ${todo.title}`);
+
+    item.append(todoComplete, title, date, deleteBtn);
     list.appendChild(item);
   }
 }
