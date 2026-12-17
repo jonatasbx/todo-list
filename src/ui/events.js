@@ -3,6 +3,8 @@ import { renderAll } from "./projectsView.js";
 import {
   selectProject,
   createProject,
+  getProject,
+  deleteProject,
   addTodo,
   updateTodo,
   toggleTodo,
@@ -70,6 +72,30 @@ function handleNewProject(event) {
   renderAll();
 }
 
+// H14: distribuidor da barra lateral (excluir ou selecionar)
+function handleProjectClick(event) {
+  const deleteBtn = event.target.closest(".project-delete");
+  if (deleteBtn) {
+    const project = getProject(deleteBtn.dataset.id);
+    if (!project) return;
+
+    // perguntar ao usuário é INTERAÇÃO: mora aqui, nunca na lógica
+    const total = project.getTodos().length;
+    const ok = confirm(`Excluir "${project.name}" e ${total} tarefa(s)?`);
+    if (!ok) return;
+
+    deleteProject(project.id);
+    renderAll();
+    return;
+  }
+
+  const button = event.target.closest(".project-btn");
+  if (button) {
+    selectProject(button.dataset.id);
+    renderAll();
+  }
+}
+
 // Distribuidor: UM sensor de clique na lista, cada alvo com sua ação.
 function handleTodoClick(event) {
   // H12: excluir
@@ -123,14 +149,8 @@ function handleTodoSubmit(event) {
 
 // ===== Instalação dos sensores (uma vez, chamada pelo index.js) =====
 function initEvents() {
-  // H6: trocar o projeto selecionado
-  document.getElementById("project-list").addEventListener("click", (event) => {
-    const button = event.target.closest(".project-btn");
-    if (!button) return;
-
-    selectProject(button.dataset.id);
-    renderAll();
-  });
+  // H6 + H14: selecionar ou excluir projeto
+  document.getElementById("project-list").addEventListener("click", handleProjectClick);
 
   // H7: projeto
   const projectForm = document.getElementById("new-project-form");

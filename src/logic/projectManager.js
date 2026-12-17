@@ -33,6 +33,28 @@ function getSelectedProject() {
   return getProject(selectedProjectId);
 }
 
+// H14: o primeiro projeto é o PADRÃO e nunca sai (sempre existe um projeto aberto)
+function isDefaultProject(id) {
+  return projects[0].id === id;
+}
+
+function deleteProject(id) {
+  if (isDefaultProject(id)) return null; // invariante: o padrão é protegido
+
+  const index = projects.findIndex((project) => project.id === id);
+  if (index === -1) return null;
+
+  const project = projects[index];
+  projects.splice(index, 1); // const não deixa trocar o array, então remove dentro dele
+
+  // excluiu o projeto aberto? volta para o padrão
+  if (selectedProjectId === id) {
+    selectedProjectId = projects[0].id;
+  }
+
+  return project; // as tarefas saem junto, porque moram dentro dele
+}
+
 // regra única para "título válido", usada ao criar e ao editar
 function isEmptyTitle(title) {
   return !title || title.trim() === "";
@@ -92,6 +114,8 @@ export {
   getProject,
   selectProject,
   getSelectedProject,
+  isDefaultProject,
+  deleteProject,
   addTodo,
   updateTodo,
   toggleTodo,

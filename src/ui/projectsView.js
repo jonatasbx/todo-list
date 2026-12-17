@@ -1,38 +1,48 @@
-// Camada de tela: só LÊ a lógica e DESENHA no DOM. Não muda estado.
-import { getProjects, getSelectedProject, getProject } from "../logic/projectManager.js"; // ../ porque estamos em src/ui/
+// Tela dos projetos: só DESENHA o que o gerenciador tem.
+import { getProjects, getSelectedProject, isDefaultProject } from "../logic/projectManager.js";
 import { renderTodos } from "./todosView.js";
 
 function renderProjects() {
-  const list = document.querySelector("#project-list");
-  list.replaceChildren(); // esvazia a lista antes de desenhar de novo
+  const list = document.getElementById("project-list");
+  list.replaceChildren(); // limpa e redesenha do zero
+
   const selectedId = getSelectedProject().id;
 
-  getProjects().forEach((project) => {
+  for (const project of getProjects()) {
     const item = document.createElement("li");
-    const button = document.createElement("button");
 
+    const button = document.createElement("button");
     button.type = "button";
     button.className = "project-btn";
-    button.dataset.id = project.id;       // vira data-id="..." no HTML
-    button.textContent = project.name;    // textContent: o nome é tratado como texto, nunca como HTML
-
-    if(button.dataset.id === selectedId){
-        button.setAttribute("aria-current","true")
+    button.dataset.id = project.id;
+    button.textContent = project.name;
+    if (project.id === selectedId) {
+      button.setAttribute("aria-current", "true");
     }
-    item.append(button);
-    list.append(item);
-  });
-}
+    item.appendChild(button);
 
+    // H14: o padrão não tem ✕ (a lógica também recusa, mas a tela nem oferece)
+    if (!isDefaultProject(project.id)) {
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "project-delete";
+      deleteBtn.dataset.id = project.id;
+      deleteBtn.textContent = "✕";
+      deleteBtn.setAttribute("aria-label", `Excluir projeto: ${project.name}`);
+      item.appendChild(deleteBtn);
+    }
+
+    list.appendChild(item);
+  }
+}
 
 function renderProjectTitle() {
-  const title = document.getElementById("project-title");
-  title.textContent = getSelectedProject().name; // sem a volta pelo getProject
+  document.getElementById("project-title").textContent = getSelectedProject().name;
 }
 
-//Um unico ponto para redesenhar a tela
-function renderAll(){
-  renderProjects()
+// redesenha tudo que depende dos dados
+function renderAll() {
+  renderProjects();
   renderProjectTitle();
   renderTodos();
 }
