@@ -1,10 +1,16 @@
 // Gerenciador: o CÉREBRO. Único caminho para ler e mudar os dados do app.
 import Project from "./project.js";
 import Todo from "./todo.js";
+import { saveData } from "./storage.js";
 
 // estado privado do módulo: ninguém de fora acessa direto
 const projects = [new Project({ name: "Geral" })];
 let selectedProjectId = projects[0].id;
+
+// H15: grava o estado atual. Interno (sem export): só o gerenciador decide quando salvar.
+function save() {
+  saveData({ projects, selectedProjectId });
+}
 
 function getProjects() {
   return [...projects];
@@ -16,6 +22,7 @@ function createProject(name) {
 
   const project = new Project({ name: cleanName });
   projects.push(project);
+  save();
   return project;
 }
 
@@ -26,6 +33,7 @@ function getProject(id) {
 function selectProject(id) {
   if (getProject(id)) {
     selectedProjectId = id;
+    save();
   }
 }
 
@@ -52,6 +60,7 @@ function deleteProject(id) {
     selectedProjectId = projects[0].id;
   }
 
+  save();
   return project; // as tarefas saem junto, porque moram dentro dele
 }
 
@@ -67,6 +76,7 @@ function addTodo(projectId, todoData) {
 
   const todo = new Todo(todoData); // o constructor já faz o trim do título
   project.addTodo(todo);
+  save();
   return todo;
 }
 
@@ -81,6 +91,7 @@ function updateTodo(projectId, todoId, changes) {
   if (isEmptyTitle(changes.title)) return null;
 
   todo.update(changes); // o update da H2 faz o trim e confere a prioridade
+  save();
   return todo;
 }
 
@@ -93,6 +104,7 @@ function toggleTodo(projectId, todoId) {
   if (!todo) return null;
 
   todo.toggleComplete(); // existe desde a H2
+  save();
   return todo;
 }
 
@@ -105,6 +117,7 @@ function deleteTodo(projectId, todoId) {
   if (!todo) return null;
 
   project.removeTodo(todoId); // existe desde a H3
+  save();
   return todo;
 }
 
