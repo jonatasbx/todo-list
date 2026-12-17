@@ -15,11 +15,20 @@ function renderTodos() {
     return;
   }
 
-  for (const todo of todos) {
+    for (const todo of todos) {
     const item = document.createElement("li");
     item.className = "todo-item";
     item.dataset.id = todo.id;
     item.dataset.priority = todo.priority;
+    // H11: ACRESCENTA a classe só se a tarefa estiver feita (não apaga o todo-item)
+    item.classList.toggle("completed", todo.completed);
+
+    // H11: a caixinha é um ESPELHO do dado
+    const todoComplete = document.createElement("input");
+    todoComplete.type = "checkbox";
+    todoComplete.className = "todo-check";
+    todoComplete.checked = todo.completed;
+    todoComplete.setAttribute("aria-label", `Concluir: ${todo.title}`);
 
     // H10: o título é um BOTÃO (teclado + alvo próprio para abrir a tarefa)
     const title = document.createElement("button");
@@ -31,7 +40,7 @@ function renderTodos() {
     date.className = "todo-date";
     date.textContent = todo.dueDate || "Sem data";
 
-    item.append(title, date);
+    item.append(todoComplete, title, date);
     list.appendChild(item);
   }
 }

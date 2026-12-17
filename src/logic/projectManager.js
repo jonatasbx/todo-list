@@ -62,6 +62,19 @@ function updateTodo(projectId, todoId, changes) {
   return todo;
 }
 
+// H11: marca e desmarca o todo completo
+function toggleTodo(projectId, todoId) {
+  const project = getProject(projectId);
+  if (!project) return null;
+
+  const todo = project.getTodo(todoId);
+  if (!todo) return null;
+
+  todo.toggleComplete();
+
+  return todo;
+}
+
 export {
   getProjects,
   createProject,
@@ -70,4 +83,5 @@ export {
   getSelectedProject,
   addTodo,
   updateTodo,
+  toggleTodo,
 };

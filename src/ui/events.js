@@ -6,6 +6,7 @@ import {
   addTodo,
   updateTodo,
   getSelectedProject,
+  toggleTodo,
 } from "../logic/projectManager.js";
 
 // ===== Estado da janela =====
@@ -99,6 +100,15 @@ function handleTodoSubmit(event) {
   renderAll();
 }
 
+// H11: a caixinha só AVISA; quem muda o dado é a lógica
+function handleTodoCheck(event) {
+  if (!event.target.matches(".todo-check")) return; // não foi na caixinha: ignora
+
+  const id = event.target.closest(".todo-item").dataset.id;
+  toggleTodo(getSelectedProject().id, id);
+  renderAll(); // redesenha: caixinha e riscado copiam o dado novo
+}
+
 // ===== Instalação dos sensores (uma vez, chamada pelo index.js) =====
 function initEvents() {
   // H6: trocar o projeto selecionado
@@ -126,6 +136,7 @@ function initEvents() {
   document.getElementById("cancel-todo-btn").addEventListener("click", closeTodoDialog);
   document.getElementById("todo-form").addEventListener("submit", handleTodoSubmit);
   document.getElementById("todo-list").addEventListener("click", handleTodoClick);
+  document.getElementById("todo-list").addEventListener("change", handleTodoCheck);
 }
 
 export { initEvents };
