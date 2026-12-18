@@ -1,11 +1,53 @@
 // Gerenciador: o CÉREBRO. Único caminho para ler e mudar os dados do app.
 import Project from "./project.js";
 import Todo from "./todo.js";
-import { saveData } from "./storage.js";
+import { saveData, loadData } from "./storage.js";
 
 // estado privado do módulo: ninguém de fora acessa direto
-const projects = [new Project({ name: "Geral" })];
-let selectedProjectId = projects[0].id;
+// H16: começam vazios; o loadState() (no fim do arquivo) enche na primeira vez que o módulo roda
+const projects = [];
+let selectedProjectId = null;
+
+// H16: começar do zero, só com o projeto padrão
+function startFresh() {
+  projects.length = 0; // esvazia o array (const não deixa trocar por outro)
+  const defaultProject = new Project({ name: "Geral" });
+  projects.push(defaultProject);
+  selectedProjectId = defaultProject.id;
+}
+
+// H16: ler o que foi salvo e REIDRATAR (dados pelados → Project/Todo de verdade)
+function loadState() {
+  const data = loadData();
+
+  // nada salvo, ou formato inesperado → começa do zero
+  if (!data || !Array.isArray(data.projects) || data.projects.length === 0) {
+    startFresh();
+    return;
+  }
+
+  try {
+    for (const savedProject of data.projects) {
+      // o "casco" com os métodos, mantendo o MESMO id
+      const project = new Project({ id: savedProject.id, name: savedProject.name });
+
+      for (const savedTodo of savedProject.todos || []) {
+        project.addTodo(new Todo(savedTodo)); // id e completed voltam junto
+      }
+
+      projects.push(project);
+    }
+
+    // o projeto aberto antes do F5, se ainda existir; senão, o primeiro
+    selectedProjectId = getProject(data.selectedProjectId)
+      ? data.selectedProjectId
+      : projects[0].id;
+  } catch (error) {
+    // dados estragados (ex.: tarefa sem título): o app não quebra
+    console.error("Dados salvos inválidos, começando do zero", error);
+    startFresh();
+  }
+}
 
 // H15: grava o estado atual. Interno (sem export): só o gerenciador decide quando salvar.
 function save() {
@@ -120,6 +162,9 @@ function deleteTodo(projectId, todoId) {
   save();
   return todo;
 }
+
+// H16: roda UMA vez, quando o módulo nasce (antes de qualquer renderAll)
+loadState();
 
 export {
   getProjects,
