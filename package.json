@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "webpack serve",
     "build": "webpack",
-    "deploy": "webpack --mode production --no-devtoll && gh-pages -d dist"
+    "deploy": "webpack --mode production --no-devtool && gh-pages -d dist"
   },
   "repository": {
     "type": "git",
