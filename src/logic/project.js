@@ -1,7 +1,7 @@
 // Projeto: um nome e a sua lista de tarefas. Só GUARDA; não sabe nada de tela.
 class Project {
-  constructor({ name }) {
-    this.id = crypto.randomUUID();
+  constructor({ id= crypto.randomUUID(), name }) {
+    this.id = id;
     this.name = name;
     this.todos = [];
   }
