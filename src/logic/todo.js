@@ -15,13 +15,13 @@ function validPriority(priority){
 
 export default class Todo {
     //Recebe um objeto e ja desmonta em variaveis
-        constructor({title,description = "", dueDate = "", priority = DEFAULT_PRIORITY}){
-            this.id = crypto.randomUUID();
+        constructor({id=crypto.randomUUID(),title,description = "", dueDate = "", priority = DEFAULT_PRIORITY}, completed=false){
+            this.id = id;
             this.title = title.trim();
             this.description = description;
             this.dueDate = dueDate;
             this.priority = validPriority(priority);
-            this.completed = false
+            this.completed = completed
         }
 
         toggleComplete(){
