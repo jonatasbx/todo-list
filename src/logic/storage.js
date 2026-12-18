@@ -10,4 +10,18 @@ function saveData(data) {
   }
 }
 
-export { saveData };
+// H16: texto → objeto (ainda "pelado"; quem reidrata é o gerenciador)
+function loadData() {
+  const text = localStorage.getItem(STORAGE_KEY);
+  if (text === null) return null; // nunca salvou nada
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    // texto quebrado (ex.: editado no F12): trata como se não houvesse nada
+    console.error("Dados salvos ilegíveis", error);
+    return null;
+  }
+}
+
+export { saveData, loadData };
